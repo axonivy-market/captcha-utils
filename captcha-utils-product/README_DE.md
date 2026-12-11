@@ -51,6 +51,15 @@ Informationen für Entwickler: Die Funktion „ `generateImageCaptcha` ” wird 
 Hintergrund verwendet, um das Captcha-Bild basierend auf den Eingaben und
 Einstellungen des Benutzers zu generieren.
 
+### Verification behavior change
+
+`validateCaptcha(input, captcha)` now requires an exact, case-sensitive match of
+the complete CAPTCHA answer. Previously, any substring of the answer (for
+example a single digit) was accepted. Integrations must submit the complete
+CAPTCHA answer. Null or empty input and null challenge values are rejected. Rate
+limiting and challenge lifecycle improvements are not included and remain
+separate follow-up work.
+
 ### Bildüberprüfung
 
 ![image-captcha](images/image-captcha.png)
